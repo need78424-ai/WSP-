@@ -43,7 +43,13 @@ jobs:
       - name: Konfigurasi Capacitor Android
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "WSP Archive" "com.wsp.archive" --web-dir=dist
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.wsp.archive",
+            "appName": "WSP Archive",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
           npx cap sync android
 
